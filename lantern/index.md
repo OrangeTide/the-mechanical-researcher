@@ -688,8 +688,9 @@ find its players and keep them.
   pieces are real and the protocol state machines are honest stubs. The static
   arena, the connection freelist, the SipHash-2-4 admission cookie, and the
   little-endian wire codec are implemented and tested; `lanterngen` parses the
-  full IDL and emits compiling FreePascal record types. Build and run the
-  sanity test with `make check`, and compile the example schema with
-  `make gen`. The encryption decorator, the authentication layer, the handshake
-  and channel timers, and `lanterngen`'s serializer code generation are the
+  full IDL and emits compiling FreePascal record types with their Encode/Decode
+  bodies and a dispatch reader, exercised by a round-trip test. Build and run
+  the sanity test with `make check`, compile the example schema with `make
+  gen`, and round-trip it with `make check-proto`. The encryption decorator,
+  the authentication layer, and the handshake and channel timers are the
   remaining work.

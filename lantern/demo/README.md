@@ -18,8 +18,9 @@ say what they still owe.
 - **The wire codec** (`LanternWire`): little-endian put/get over a bounded
   cursor with a sticky error flag, the runtime the generated serializers use.
 - **The IDL tool** (`lanterngen`): a complete lexer and recursive-descent parser
-  for the Pascal-flavored schema language, plus an emitter that writes real
-  FreePascal record types. The serializer bodies are stubbed.
+  for the Pascal-flavored schema language, and an emitter that writes
+  FreePascal record types with their `Encode`/`Decode` bodies and a dispatch
+  reader. `make check-proto` round-trips the generated code.
 
 ## What Is Stubbed
 
@@ -32,8 +33,6 @@ say what they still owe.
   `-dLANTERN_WITH_MONOCYPHER`).
 - `LanternUDP`: the Windows (winsock2) path mirrors the compile-tested Unix path
   and is marked for verification.
-- `lanterngen`'s serializer code generation, a mechanical walk of the AST it
-  already builds.
 
 ## Prerequisites
 
@@ -48,6 +47,7 @@ say what they still owe.
 make            # compile the smoke test and the lanterngen tool into build/
 make check      # run the smoke test
 make gen        # compile examples/game.pidl to a FreePascal unit and print it
+make check-proto # generate the unit and round-trip its messages
 make clean      # remove build/ and the generated unit
 ```
 
@@ -56,12 +56,15 @@ passing checks ending in `All checks passed.`, including the arena sizes for 8,
 32, and 128 players and three cookie forgery-rejection cases.
 
 `make gen` runs the IDL compiler on the example schema `examples/game.pidl` and
-writes `examples/GameProto.pas`, a unit of `packed record` types you can compile
-directly:
+writes `examples/GameProto.pas`, a unit of `packed record` types with their
+serializers, which you can compile directly:
 
 ```sh
 fpc -Mobjfpc -Fusrc examples/GameProto.pas
 ```
+
+`make check-proto` then encodes and decodes those messages, including a variant
+message, a reader skipping a tag it does not know, and the dispatch reader.
 
 ## Layout
 
@@ -74,8 +77,9 @@ src/lanterncrypto.pas  encryption decorator (stub)
 src/lanternauth.pas    host-key and login (stub)
 src/lanternudp.pas     optional cross-platform UDP helper
 tools/lanterngen.pas   the Pascal IDL compiler
-examples/game.pidl    an example schema
-examples/smoke.pas    the sanity test
+examples/game.pidl     an example schema
+examples/smoke.pas     the sanity test
+examples/protocheck.pas  round-trips the generated serializers
 ```
 
 The unit files use flat names (`LanternCore`, not `Lantern.Core`) so the build is

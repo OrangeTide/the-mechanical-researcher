@@ -8,7 +8,7 @@ FPC      ?= fpc
 BUILD    := build
 FPCFLAGS := -Mobjfpc -O2 -Fusrc -FU$(BUILD)
 
-.PHONY: all check gen clean
+.PHONY: all check gen check-proto clean
 
 all: $(BUILD)/smoke $(BUILD)/lanterngen
 
@@ -30,6 +30,12 @@ gen: $(BUILD)/lanterngen
 	$(BUILD)/lanterngen examples/game.pidl -o examples/GameProto.pas
 	@echo "--- examples/GameProto.pas ---"
 	@cat examples/GameProto.pas
+
+# Generate the unit, then round-trip its messages through Encode/Decode.
+check-proto: $(BUILD)/lanterngen examples/protocheck.pas src/lanternwire.pas | $(BUILD)
+	$(BUILD)/lanterngen examples/game.pidl -o examples/GameProto.pas
+	$(FPC) $(FPCFLAGS) -Fuexamples examples/protocheck.pas -o$(BUILD)/protocheck
+	$(BUILD)/protocheck
 
 clean:
 	rm -rf $(BUILD) examples/GameProto.pas
