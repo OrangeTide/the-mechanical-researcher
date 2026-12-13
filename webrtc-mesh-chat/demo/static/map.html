@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>webp2p map</title>
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<div id="widget">
+    <header id="bar">
+        <span id="room-label">room</span>
+        <button id="add" disabled>add token</button>
+        <span id="hint">drag to move, double-click to remove, right-click to edit</span>
+        <span id="status" class="status offline">offline</span>
+    </header>
+
+    <div id="board" aria-label="battle map">
+        <div id="editor" class="hidden">
+            <input id="edit-label" maxlength="3" placeholder="label"
+                   aria-label="token label">
+            <div id="edit-colors" aria-label="token color"></div>
+        </div>
+    </div>
+
+    <section id="chat" aria-label="chat">
+        <div id="log" aria-live="polite"></div>
+        <form id="composer" autocomplete="off">
+            <input id="text" type="text" placeholder="connecting..."
+                   maxlength="2000" disabled>
+            <button id="send" type="submit" disabled>send</button>
+        </form>
+    </section>
+
+    <footer id="foot">
+        <ul id="roster" aria-label="people in room"></ul>
+    </footer>
+</div>
+
+<!-- Join gate: a nickname is picked before any connection opens. -->
+<div id="gate">
+    <form id="join">
+        <h1>join map</h1>
+        <label>room <input id="room-in" maxlength="64" value="map-example"></label>
+        <label>name <input id="name-in" maxlength="32" placeholder="guest"></label>
+        <button type="submit">enter</button>
+        <p id="gate-note"></p>
+    </form>
+</div>
+
+<script src="transport.js"></script>
+<script src="hoststate.js"></script>
+<script src="chatui.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+/* webp2p map demo. Shares the dark look of the chat widget. */
+
+:root {
+    --cell: 40px;
+    --cols: 16;
+    --rows: 12;
+    --bg: #15171c;
+    --panel: #1d2026;
+    --line: #2b2f38;
+    --ink: #e6e8ec;
+    --muted: #8b909b;
+    --accent: #5b8cff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.4 system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+}
+
+#widget {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    width: calc(var(--cell) * var(--cols));
+    max-width: 100%;
+}
+
+#bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: #0f1115;
+    border-bottom: 1px solid var(--line);
+}
+
+#room-label { font-weight: 600; }
+#hint { color: var(--muted); font-size: 12px; }
+#status { margin-left: auto; }
+
+#add {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+#add:disabled { background: #3a3f4a; color: var(--muted); cursor: default; }
+
+.status {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #3a3f4a;
+    color: var(--muted);
+}
+.status.online { background: #1f7a3d; color: #d7f7e0; }
+.status.connecting { background: #7a5a1f; color: #f7ecd7; }
+.status.offline { background: #7a2b2b; color: #f7d7d7; }
+
+/* The board is a grid drawn with a repeating background. Tokens are absolutely
+ * positioned by cell. */
+#board {
+    position: relative;
+    width: calc(var(--cell) * var(--cols));
+    height: calc(var(--cell) * var(--rows));
+    background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: var(--cell) var(--cell);
+    touch-action: none;
+}
+
+.token {
+    position: absolute;
+    width: var(--cell);
+    height: var(--cell);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #0c0d10;
+    border: 2px solid rgba(0, 0, 0, 0.35);
+    border-radius: 50%;
+    cursor: grab;
+    user-select: none;
+    transition: left 0.08s, top 0.08s;
+}
+.token.dragging { cursor: grabbing; transition: none; z-index: 10; }
+
+/* Edit popover, positioned under the token it edits. */
+#editor {
+    position: absolute;
+    z-index: 20;
+    background: #0f1115;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+#editor.hidden { display: none; }
+#edit-label {
+    width: 80px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    padding: 4px 6px;
+    text-align: center;
+    text-transform: uppercase;
+}
+#edit-colors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.swatch {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.4);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* A compact chat beneath the board, driven by the same chat component as the
+ * chat page. */
+#chat {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+}
+#log {
+    height: 120px;
+    overflow-y: auto;
+    padding: 8px 12px;
+}
+.msg { margin: 0 0 6px; overflow-wrap: anywhere; }
+.msg .who { font-weight: 600; color: var(--accent); margin-right: 6px; }
+.msg.mine .who { color: #06d6a0; }
+.event { color: var(--muted); font-style: italic; margin: 0 0 6px; }
+
+#composer {
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+    background: #0f1115;
+}
+#text {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+}
+#text:focus { outline: 1px solid var(--accent); }
+#send {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+#send:disabled { background: #3a3f4a; color: var(--muted); cursor: default; }
+
+#foot {
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+    background: #0f1115;
+}
+#roster { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+#roster li {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #2b2f38;
+    color: var(--muted);
+}
+#roster li.self { color: var(--ink); }
+#roster li.host::after { content: " \2605"; color: var(--accent); }
+
+/* Join gate overlay. */
+#gate {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 9, 12, 0.85);
+}
+#gate.hidden { display: none; }
+#join {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 260px;
+}
+#join h1 { margin: 0 0 4px; font-size: 18px; }
+#join label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+#join input {
+    background: #0f1115;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    padding: 8px;
+    font-size: 14px;
+}
+#join button {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+#gate-note { margin: 0; color: var(--muted); font-size: 12px; }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>webp2p chat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="widget">
+    <header id="bar">
+        <span id="room-label">room</span>
+        <span id="status" class="status offline">offline</span>
+    </header>
+
+    <div id="main">
+        <ul id="roster" aria-label="people in room"></ul>
+        <div id="log" aria-live="polite"></div>
+    </div>
+
+    <form id="composer" autocomplete="off">
+        <input id="text" type="text" placeholder="connecting..."
+               maxlength="2000" disabled>
+        <button id="send" type="submit" disabled>send</button>
+    </form>
+</div>
+
+<!-- Join gate: a nickname is picked before any connection opens. -->
+<div id="gate">
+    <form id="join">
+        <h1>join chat</h1>
+        <label>room <input id="room-in" maxlength="64" value="chat-general"></label>
+        <label>name <input id="name-in" maxlength="32" placeholder="guest"></label>
+        <button type="submit">enter</button>
+        <p id="gate-note"></p>
+    </form>
+</div>
+
+<script src="transport.js"></script>
+<script src="chatui.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

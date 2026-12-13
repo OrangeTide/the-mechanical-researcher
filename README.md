@@ -33,6 +33,7 @@ A collection of research topics, primarily gathered through agentic AI sessions,
 - [Lantern: A Static Reliable-Channel Library for FreePascal](lantern/)
 - [Windows Over the Game World: A Retained-Mode GUI for FreePascal](pascal-game-gui/)
 - [One Core, Four Languages: A C ABI for a Pascal Game GUI](pascal-game-gui-v2/)
+- [Browsers Talking Directly: WebRTC Peer-to-Peer with STUN and TURN](webrtc-mesh-chat/)
 - [Component Pascal](notes/component-pascal.md)
 
 ## Build & Deploy
