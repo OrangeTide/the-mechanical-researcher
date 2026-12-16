@@ -34,6 +34,7 @@ A collection of research topics, primarily gathered through agentic AI sessions,
 - [Windows Over the Game World: A Retained-Mode GUI for FreePascal](pascal-game-gui/)
 - [One Core, Four Languages: A C ABI for a Pascal Game GUI](pascal-game-gui-v2/)
 - [Browsers Talking Directly: WebRTC Peer-to-Peer with STUN and TURN](webrtc-mesh-chat/)
+- [Editable JSON in Place: Mutating a Parse-Only Tokenizer](editable-json-jsmn/)
 - [Component Pascal](notes/component-pascal.md)
 
 ## Build & Deploy

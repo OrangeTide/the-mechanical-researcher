@@ -26,3 +26,4 @@ lantern
 pascal-game-gui
 pascal-game-gui-v2
 webrtc-mesh-chat
+editable-json-jsmn
